@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-ai-app"
+version = "4.16.0.dev0"
+description = "Local-first autonomous project command center"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["fastapi==0.128.2", "uvicorn==0.48.0", "cryptography==46.0.4"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2", "httpx>=0.27,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[project.scripts]
+auto-ai-mcp = "app.mcp_server:serve"
