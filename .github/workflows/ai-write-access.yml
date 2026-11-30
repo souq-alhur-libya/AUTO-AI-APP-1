@@ -1,0 +1,32 @@
+
+name: AI Repository Write Access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-write-access:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Verify write permission
+        run: |
+          git checkout -b ai-write-access-test
+          echo "GitHub Actions write permission verified." > AI_WRITE_ACCESS_TEST.txt
+          git add AI_WRITE_ACCESS_TEST.txt
+          git commit -m "test: verify GitHub Actions write access"
+          git push origin ai-write-access-test
+          
